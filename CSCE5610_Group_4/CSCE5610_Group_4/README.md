@@ -14,27 +14,27 @@
 
 ## 1. Project Overview
 
-This project focuses on the comparative analysis of two widely used page replacement algorithms in virtual memory management: First-In, First-Out (FIFO) and Least Recently Used (LRU).
+This project compares two widely used page replacement algorithms in virtual memory management: First-In, First-Out (FIFO) and Least Recently Used (LRU).
 
-Virtual memory allows computer systems to manage memory efficiently by maintaining a mapping between virtual pages and physical memory frames. When a requested page is not available in physical memory, a page fault occurs. If all allocated memory frames are occupied, the operating system must select a page to replace.
+Virtual memory helps computer systems manage memory by mapping virtual pages to physical memory frames. When a requested page is not available in memory, a page fault occurs. If all available frames are occupied, the system must decide which page to replace.
 
-Our project demonstrates how FIFO and LRU make different replacement decisions and how these decisions affect memory performance.
+Our project demonstrates how FIFO and LRU make different replacement decisions and how those decisions affect memory performance.
 
-We developed an interactive web-based simulator that allows users to visualize page replacement operations, modify memory configurations, and compare the performance of both algorithms using dynamically generated results.
+We developed an interactive web-based simulator that lets users visualize page replacement operations, change memory configurations, and compare both algorithms through numerical results, graphs, and step-by-step demonstrations.
 
 ## 2. Project Objective
 
-The primary objective is to implement and compare FIFO and LRU page replacement algorithms under identical experimental conditions.
+The main objective is to implement and compare FIFO and LRU under identical experimental conditions.
 
-The simulator is designed to:
+The simulator allows users to:
 
-- Process the same page-reference strings using both algorithms.
-- Evaluate different memory-frame configurations.
+- Run FIFO and LRU using the same page-reference strings.
+- Compare different memory-frame configurations.
 - Calculate page hits, page faults, hit ratios, and fault rates.
-- Display step-by-step changes in memory-frame states.
-- Visualize the replacement decisions of FIFO and LRU.
+- Observe changes in memory frames after each request.
+- Understand how each algorithm selects pages for replacement.
 - Compare performance using interactive graphs and tables.
-- Verify algorithm correctness using reproducible test cases.
+- Verify correctness through automated testing.
 
 ### Research Question
 
@@ -42,15 +42,13 @@ The simulator is designed to:
 
 ## 3. Computer Architecture Concepts
 
-The project focuses on virtual memory and memory management in computer architecture.
-
 ### Virtual Memory
 
-Virtual memory provides a mechanism for managing memory using virtual page addresses and physical memory frames.
+Virtual memory allows a computer to manage memory using virtual pages and physical memory frames.
 
 ### Page Fault
 
-A page fault occurs when a requested page is not currently resident in the allocated physical memory frames.
+A page fault occurs when a requested page is not currently available in the allocated memory frames.
 
 ### Page Hit
 
@@ -58,55 +56,55 @@ A page hit occurs when the requested page is already present in memory.
 
 ### Page Replacement
 
-When a page fault occurs and all allocated frames are occupied, the simulator uses FIFO or LRU to select a page for replacement.
+When a page fault occurs and all available frames are full, a page replacement algorithm selects which existing page should be removed.
 
 ## 4. Page Replacement Algorithms
 
 ### FIFO — First-In, First-Out
 
-FIFO replaces the page that has been present in memory for the longest time.
+FIFO replaces the page that has been in memory for the longest time.
 
-The algorithm maintains the arrival order of pages loaded into physical memory.
-
-**Working Process:**
-
-1. Check whether the requested page is already present.
-2. If present, record a page hit.
-3. If absent, record a page fault.
-4. If an empty frame exists, load the requested page.
-5. If all frames are occupied, remove the oldest loaded page.
-6. Update the memory-frame state and performance metrics.
-
-FIFO does not update arrival order when a page is accessed again.
-
-### LRU — Least Recently Used
-
-LRU replaces the page that has not been accessed for the longest period.
-
-The algorithm tracks the order of recent page accesses.
+It maintains the order in which pages entered memory.
 
 **Working Process:**
 
 1. Check whether the requested page is present in memory.
-2. If present, record a page hit and update its recency.
+2. If present, record a page hit.
 3. If absent, record a page fault.
-4. If a free frame is available, load the requested page.
-5. If memory is full, replace the least recently used page.
+4. If an empty frame is available, load the requested page.
+5. If all frames are occupied, replace the oldest loaded page.
+6. Update the memory-frame state and performance metrics.
+
+FIFO does not change a page's arrival order when that page is accessed again.
+
+### LRU — Least Recently Used
+
+LRU replaces the page that has not been accessed for the longest time.
+
+Unlike FIFO, LRU considers how recently each page was used.
+
+**Working Process:**
+
+1. Check whether the requested page is present in memory.
+2. If present, record a page hit and update its recent-use information.
+3. If absent, record a page fault.
+4. If an empty frame is available, load the requested page.
+5. If all frames are occupied, replace the least recently used page.
 6. Update the memory-frame state and performance metrics.
 
 ## 5. Interactive Simulator Features
 
-The project includes a web-based interface for demonstrating FIFO and LRU page replacement operations.
+The completed project includes an interactive website designed to demonstrate FIFO and LRU page replacement.
 
 ### Live Page Replacement Simulation
 
 Users can enter custom page-reference strings and select the number of available memory frames.
 
-The simulator automatically recalculates both algorithms when the inputs change.
+The simulator recalculates the results when the inputs change.
 
 ### Step-by-Step Execution
 
-Users can examine each memory access using:
+Users can follow individual page requests using:
 
 - Play and pause controls
 - Previous and next step buttons
@@ -115,47 +113,81 @@ Users can examine each memory access using:
 
 ### Physical Memory Visualization
 
-Memory frames are displayed visually for both algorithms.
+The website displays memory frames for both algorithms.
 
-The simulator highlights page hits, new page loads, and replacements.
+It highlights page hits, page faults, new page loads, and page replacements.
 
 ### Memory-State Heatmaps
 
-Interactive heatmaps represent memory-frame contents across successive page requests.
+The heatmaps show how memory-frame contents change throughout the page-reference sequence.
 
-Each row corresponds to a physical memory frame, and each column represents a page-reference step.
+Each row represents a memory frame, while each column represents a page-reference step.
 
 ### Architecture Visualization
 
-The website includes a conceptual memory-management workflow with:
+The simulator includes a conceptual memory-management workflow showing:
 
 - CPU page requests
-- Residency lookup
+- Page residency checks
 - Page-hit and page-fault detection
 - FIFO and LRU replacement decisions
 - Physical memory-frame updates
 
-The architecture monitor displays educational representations of page-request registers, residency bits, page-fault signals, frame capacity, replacement enable signals, and memory-frame indices.
+The architecture monitor also displays educational representations of page-request registers, residency bits, page-fault signals, frame capacity, replacement signals, and frame indices.
 
 ### Performance Visualization
 
-Interactive charts allow users to compare:
+The website includes interactive graphs for comparing:
 
-- FIFO and LRU page-fault counts
+- FIFO and LRU page faults
 - Page faults across different frame configurations
 - Page-hit and page-fault ratios
 - Cumulative page faults
 - Page-reference frequencies
 
+### Interactive FIFO/LRU Bar Plot
+
+The final website includes an interactive side-by-side bar plot for comparing FIFO and LRU.
+
+When users modify the page-reference string or frame count and run the comparison, the graph updates to show the new results.
+
+This makes it easier to compare the algorithms visually while checking the numerical values.
+
+The original charts and simulation controls remain available.
+
+### Detailed Simulation Walkthrough
+
+The walkthrough helps users understand what happens during each page request.
+
+It shows:
+
+- The page being requested
+- Whether the request produces a hit or fault
+- The current contents of memory frames
+- Which page is replaced when memory is full
+- How the replacement decision differs between FIFO and LRU
+
 ### Controlled Experiments
 
-The simulator compares FIFO and LRU using identical reference strings with 3, 4, and 5 memory frames.
+The simulator supports comparisons using 3, 4, and 5 memory frames.
 
-Users can explore each configuration and examine the resulting frame states and performance differences.
+For the standard page-reference sequence, the results are:
+
+| Available Frames | FIFO Page Faults | LRU Page Faults |
+|---:|---:|---:|
+| 3 | 10 | 9 |
+| 4 | 7 | 6 |
+| 5 | 6 | 6 |
+
+These results show that the performance difference depends on the reference sequence and the amount of available memory.
 
 ### Belady's Anomaly Detection
 
-The simulator includes a predefined workload demonstrating Belady's anomaly, where increasing the number of frames can increase the page-fault count under FIFO.
+The simulator includes a predefined workload demonstrating Belady's anomaly.
+
+Under FIFO, increasing the number of available frames can sometimes increase the number of page faults.
+
+The project uses this example to show that adding memory does not always improve FIFO performance.
 
 ### Result Export
 
@@ -163,7 +195,7 @@ Users can export simulation results in CSV or JSON format for further analysis.
 
 ## 6. System Design and Workflow
 
-The simulator uses a common experiment controller to provide identical input conditions to FIFO and LRU.
+The simulator uses a common experiment controller to provide the same inputs to both algorithms.
 
 **System Workflow:**
 
@@ -196,23 +228,23 @@ The simulator uses a common experiment controller to provide identical input con
               TABLES / GRAPHS / RESULTS
 ```
 
-Both algorithms operate independently using identical inputs so that performance differences can be attributed to the replacement policy.
+Both algorithms run independently using identical inputs, allowing their performance to be compared fairly.
 
 ## 7. Performance Metrics
 
-The simulator evaluates the following metrics.
+The simulator measures the following values.
 
 ### Total Page References
 
-The total number of pages requested in the input sequence.
+The number of page requests in the input sequence.
 
 ### Page Hits
 
-The number of requests for pages already resident in memory.
+The number of requests where the requested page is already present in memory.
 
 ### Page Faults
 
-The number of requests for pages not currently resident in memory.
+The number of requests where the requested page is absent from memory.
 
 ### Page-Fault Rate
 
@@ -226,7 +258,7 @@ The number of requests for pages not currently resident in memory.
 \text{Page-Hit Ratio} = \frac{\text{Page Hits}}{\text{Total Page References}}
 \]
 
-The simulator also records replacement decisions, memory-frame contents, and cumulative page hits and faults.
+The simulator also records page replacement decisions, memory-frame contents, and cumulative page hits and faults.
 
 ## 8. Running the Project
 
@@ -237,13 +269,13 @@ The simulator also records replacement decisions, memory-frame contents, and cum
 
 ### Instructions
 
-1. Clone or download this repository.
+1. Clone or download the GitHub repository.
 2. Locate the `index.html` file.
 3. Open `index.html` in a web browser.
-4. Enter a page-reference string or choose a predefined workload.
+4. Enter a page-reference string or select a predefined workload.
 5. Select the number of available memory frames.
-6. Run the experiment and inspect FIFO and LRU results.
-7. Explore the memory visualization, charts, heatmaps, execution trace, and automated tests.
+6. Run the simulation and compare FIFO and LRU.
+7. Explore the memory visualization, interactive charts, heatmaps, execution trace, and automated tests.
 
 ### Example Input
 
@@ -265,13 +297,17 @@ Number of Frames:
 | Page-Fault Rate | 76.92% | 69.23% |
 | Page-Hit Ratio | 23.08% | 30.77% |
 
-These results illustrate how the choice of replacement policy can affect memory performance.
+For this workload, LRU produces one fewer page fault than FIFO.
 
 ## 9. Testing and Validation
 
-The simulator includes automated test cases to verify algorithm behavior and measurement calculations.
+The simulator includes automated tests to verify the correctness of both algorithms.
 
-### Test Cases
+The final testing panel combines **5 original tests and 9 additional regression tests**, giving a total of **14 distinct test cases**.
+
+The original animated progress indicator is retained, and the results are displayed together in the same testing section.
+
+### Original Test Cases
 
 | Test Case | Frames | Expected FIFO Faults | Expected LRU Faults |
 |---|---:|---:|---:|
@@ -281,19 +317,39 @@ The simulator includes automated test cases to verify algorithm behavior and mea
 | Repeated page accesses | 3 | 1 | 1 |
 | Single-frame configuration | 1 | 3 | 3 |
 
+### Additional Regression Tests
+
+| Test Case | Frames | Expected FIFO Faults | Expected LRU Faults |
+|---|---:|---:|---:|
+| Alternating hot pages | 2 | 2 | 2 |
+| Cyclic pressure | 2 | 9 | 9 |
+| Temporal locality | 3 | 7 | 5 |
+| Sequential sweep | 5 | 9 | 9 |
+| Working-set transition | 3 | 6 | 5 |
+| Mixed noncontiguous page IDs | 3 | 5 | 5 |
+| Zero-valued page reuse | 2 | 5 | 4 |
+| Capacity larger than workload | 12 | 3 | 3 |
+| Clockwise reuse pattern | 4 | 10 | 8 |
+
 ### Correctness Conditions
 
-The test suite verifies:
+The tests check that:
 
 - Page Hits + Page Faults = Total Page References
-- Number of resident pages does not exceed frame capacity
-- No duplicate pages are stored in physical memory frames
-- FIFO preserves arrival ordering
+- The number of resident pages never exceeds the available frame capacity
+- The same page is not stored in multiple memory frames
+- FIFO follows page arrival order
 - LRU updates page recency after accesses
 
-To execute the tests, open the website and select **Run Tests** under Automated Simulator Tests.
+### Running Automated Tests
 
-The interface displays execution progress and reports PASS or FAIL for each test.
+1. Open the simulator website.
+2. Navigate to **Automated Simulator Tests**.
+3. Click **Run Tests**.
+4. Observe the animated testing progress.
+5. Review the PASS or FAIL results for all 14 tests.
+
+The existing JavaScript test runners and recorded results are also retained in the `tests/` folder.
 
 ## 10. Tools and Technologies
 
@@ -308,33 +364,37 @@ The interface displays execution progress and reports PASS or FAIL for each test
 | Version Control | Git |
 | Repository Hosting | GitHub |
 | Project Management | GitHub Issues and GitHub Projects |
-| Planned Python Implementation | Python 3, Standard Library |
+| Browser-Based Testing | JavaScript test runner with 14 test cases |
 
-The interactive website runs directly in a browser without additional libraries.
+The simulator is implemented using HTML, CSS, and JavaScript.
+
+The main website runs directly in a modern browser without requiring additional packages.
 
 ## 11. Experimental Approach
 
-Both replacement algorithms are evaluated using the same page-reference workload and memory-frame configuration.
+FIFO and LRU are evaluated using the same page-reference workloads and memory-frame configurations.
 
 The experimental procedure is:
 
 1. Select a predefined or custom page-reference string.
 2. Configure the number of available frames.
 3. Execute FIFO and LRU separately using identical inputs.
-4. Record every page hit, fault, and memory-frame transition.
+4. Record page hits, faults, and memory-frame transitions.
 5. Calculate total hits, total faults, hit ratios, and fault rates.
 6. Compare the results using tables, graphs, and visual traces.
 7. Repeat the experiment with different frame configurations.
 
-Since FIFO and LRU are deterministic for fixed input conditions, the simulator produces reproducible results.
+Since FIFO and LRU are deterministic for fixed inputs, the simulator produces reproducible results.
 
 ## 12. Limitations and Scope
 
-This project focuses specifically on FIFO and LRU page replacement behavior within a simplified virtual memory model.
+This project focuses on FIFO and LRU page replacement behavior within a simplified virtual memory model.
 
-The browser simulator does not attempt to reproduce the complete functionality of an operating system, hardware memory management unit, or physical processor.
+The browser-based simulator does not reproduce the complete functionality of an operating system, physical processor, or hardware memory management unit.
 
-Actual disk-access latency, CPU cycle timing, hardware-level register operations, and complete page-table address translation are outside the current simulation scope.
+Actual disk-access latency, CPU cycle timing, complete page-table translation, and hardware-level operations are outside the project's scope.
+
+The results are intended to demonstrate replacement-policy behavior rather than measure actual operating-system execution time.
 
 ## 13. GitHub Repository
 
@@ -344,8 +404,10 @@ Actual disk-access latency, CPU cycle timing, hardware-level register operations
 
 ## 14. Conclusion
 
-This project demonstrates how FIFO and LRU page replacement policies influence virtual memory behavior and performance.
+This project shows how FIFO and LRU can make different replacement decisions even when processing the same page requests.
 
-By processing identical workloads with different frame configurations, the simulator provides a controlled way to observe page hits, page faults, replacement decisions, and memory-frame changes.
+In the standard three-frame example, FIFO produces 10 page faults while LRU produces 9. The Belady example also demonstrates that increasing the number of memory frames can increase page faults under FIFO.
 
-The interactive visualizations and quantitative measurements make it easier to understand the differences between FIFO and LRU and analyze their effectiveness under various memory constraints.
+By combining step-by-step memory visualizations, interactive graphs, performance comparisons, and 14 automated tests, we developed a practical way to understand how both algorithms work.
+
+The project helped us better understand virtual memory management, algorithm correctness, page replacement decisions, and the relationship between memory-frame capacity and performance.
