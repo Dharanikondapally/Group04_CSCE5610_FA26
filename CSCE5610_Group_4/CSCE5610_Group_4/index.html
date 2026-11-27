@@ -679,6 +679,61 @@ footer{
  .timeline-info,.chart-summary{grid-template-columns:1fr}
 }
 </style>
+<style>
+/* ADDITIVE final-project component stylesheet. Original styles remain untouched. */
+#finalEnhancements{scroll-margin-top:20px}
+#finalEnhancements .final-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:15px 0}
+#finalEnhancements .final-field{display:flex;flex-direction:column;gap:7px;flex:1 1 160px;min-width:140px}
+#finalEnhancements label{font-size:12px;font-weight:750;letter-spacing:.04em;color:#bad4ee}
+#finalEnhancements select,#finalEnhancements input[type=number]{padding:12px 10px;background:#08182c;border:1px solid #47708a;color:#eef8ff;border-radius:9px;min-height:44px;width:100%}
+#finalEnhancements .final-action{background:#163957;border:1px solid #426f90;color:#f3ffff;border-radius:9px;padding:11px 15px;min-height:43px;cursor:pointer}
+#finalEnhancements .final-action[aria-pressed=true]{background:#126b80;border-color:#55e1e8;color:#fff}
+#finalEnhancements .final-action:focus-visible,#finalEnhancements select:focus-visible,#finalEnhancements .final-bar:focus-visible{outline:3px solid #f5db7e;outline-offset:2px}
+#finalEnhancements .final-actions{display:flex;flex-wrap:wrap;gap:9px;margin:13px 0}
+#finalEnhancements .final-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+#finalEnhancements .final-stat{border:1px solid #335d7a;background:#0b2039;padding:14px;border-radius:12px;min-width:0}
+#finalEnhancements .final-stat small{display:block;font-size:11px;letter-spacing:.06em}
+#finalEnhancements .final-stat strong{display:block;font-size:clamp(22px,2.5vw,34px);margin-top:8px}
+#finalEnhancements .final-chart{background:#0a1b32;border:1px solid #32516d;border-radius:14px;padding:14px;overflow:auto}
+#finalEnhancements .final-bars{display:grid;grid-template-columns:repeat(12,minmax(48px,1fr));gap:7px;min-width:680px;height:310px;padding:10px 0 0;align-items:end}
+#finalEnhancements .final-bar-group{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px;min-width:0}
+#finalEnhancements .final-bar-pair{width:100%;height:245px;display:flex;align-items:end;justify-content:center;gap:3px;border-bottom:1px solid #33516c;position:relative}
+#finalEnhancements .final-bar{border:0;padding:0;display:block;min-width:12px;width:43%;border-radius:5px 5px 0 0;cursor:pointer;transition:height .22s ease;position:relative;box-shadow:inset 0 0 0 1px #ffffff25}
+#finalEnhancements .final-bar.fifo{background:linear-gradient(#7cf0fa,#1b94ba)}
+#finalEnhancements .final-bar.lru{background:linear-gradient(#cbb8ff,#8665d6)}
+#finalEnhancements .final-bar[aria-pressed=true]{outline:2px solid #ffe6a5;outline-offset:2px}
+#finalEnhancements .final-bar-number{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:11px;color:#fff;font-weight:800;white-space:nowrap}
+#finalEnhancements .final-chart-x{color:#bfd5ed;font-weight:bold;font-size:12px}
+#finalEnhancements .final-chart-key{display:flex;gap:20px;flex-wrap:wrap;margin-top:15px;font-size:12px;color:#c1d7ed}
+#finalEnhancements .final-swatch{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#finalEnhancements .final-explanation{border-left:3px solid #43dcd7;background:#09213b;padding:12px 16px;border-radius:0 10px 10px 0;margin-top:15px;color:#e8f3ff;line-height:1.65}
+#finalEnhancements .final-storygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:15px}
+#finalEnhancements .final-storycard{background:#0c213b;border:1px solid #355873;border-radius:12px;padding:16px;min-width:0}
+#finalEnhancements .final-rowframes{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#finalEnhancements .final-memory{border:1px solid #47708d;background:#162e4b;border-radius:6px;padding:8px;min-width:41px;text-align:center;font-weight:700}
+#finalEnhancements .final-memory.changed{border-color:#59e5d3;background:#124b57}
+#finalEnhancements .final-tag{font-size:11px;font-weight:bold;letter-spacing:.06em;color:#7ceccf}
+#finalEnhancements .final-tablewrap{overflow:auto;margin-top:12px}
+#finalEnhancements table{width:100%;border-collapse:collapse;font-size:13px}
+#finalEnhancements th,#finalEnhancements td{border-bottom:1px solid #2f4b66;padding:10px 12px;text-align:left;white-space:nowrap}
+#finalEnhancements th{color:#b2d2ea;background:#0b203a}
+#finalEnhancements .final-muted{color:#b9cee2}
+@media(max-width:800px){#finalEnhancements .final-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#finalEnhancements .final-storygrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#finalEnhancements .final-bar{transition:none}}
+
+#testing .final-integrated-tests{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}
+#testing .final-integrated-test-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+#testing .final-integrated-test-heading h3{margin:0 0 5px}
+#testing .final-integrated-test-heading p{margin:0 0 12px}
+#testing #finalTestResults{margin-top:14px}
+#finalEnhancements .final-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+#finalEnhancements .final-field{min-width:0}
+#finalEnhancements .final-chart{margin-top:15px}
+#finalEnhancements .final-bar-group:hover .final-bar{filter:brightness(1.16)}
+#finalEnhancements .final-storycard p{color:#d9eaff}
+@media(max-width:700px){#finalEnhancements .final-controls{grid-template-columns:1fr}}
+
+</style>
 </head>
 
 <body>
@@ -720,10 +775,6 @@ footer{
      href="https://github.com/Dharanikondapally/Group04_CSCE5610_FA26">
     ↗ GitHub Repository
   </a>
-  <a class="btn" target="_blank" rel="noopener"
-     href="https://github.com/users/Dharanikondapally/projects/1">
-    ↗ GitHub Project Board
-  </a>
  </div>
 </header>
 
@@ -732,6 +783,7 @@ footer{
  <a href="#heatmaps">Memory Heatmaps</a>
  <a href="#architecture">Architecture</a>
  <a href="#results">Results</a>
+ <a href="#finalEnhancements">Interactive Bar Plot + Walkthrough</a>
  <a href="#experiments">Experiments</a>
  <a href="#testing">Validation</a>
  <a href="#project">Project Design</a>
@@ -1264,6 +1316,44 @@ footer{
  </div>
 </section>
 
+<!-- ADDITIVE FINAL-PROJECT SECTION: original sections preserved -->
+<section class="section" id="finalEnhancements" aria-label="Interactive final project comparisons">
+  <div class="eyebrow">FINAL PROJECT ADDITION / LIVE EXPERIMENTS</div>
+  <h2>Interactive FIFO / LRU Bar Plot &amp; Replacement Walkthrough</h2>
+  <p>New controls below are linked to the original simulator. Select a workload or memory configuration to update the <strong>bar heights, numerical values, explanation, and existing FIFO/LRU displays together.</strong> Your original graphs, heatmaps, trace table, experiments, and automated testing remain above and below this section.</p>
+  <div class="panel">
+    <h3>Live bar plot — compare 1–12 frame capacities</h3>
+    <div class="final-controls">
+      <div class="final-field"><label for="finalWorkload">REFERENCE-STRING WORKLOAD</label><select id="finalWorkload"><option value="current">Current simulator input</option><option value="standard">Standard (13 references)</option><option value="belady">Belady anomaly (12 references)</option><option value="locality">Locality-heavy</option><option value="sequential">Sequential access</option><option value="repeated">Repeated same page</option></select></div>
+      <div class="final-field"><label for="finalMetric">COMPARE METRIC</label><select id="finalMetric"><option value="faults">Page faults</option><option value="hits">Page hits</option><option value="faultRate">Fault rate (%)</option><option value="hitRatio">Hit ratio (%)</option></select></div>
+      <div class="final-field"><label for="finalPolicy">BAR SERIES</label><select id="finalPolicy"><option value="BOTH">Both: FIFO and LRU</option><option value="FIFO">FIFO only</option><option value="LRU">LRU only</option></select></div>
+      <div class="final-field"><label for="finalFrame">SELECTED MEMORY FRAMES</label><select id="finalFrame"></select></div>
+    </div>
+    <div class="final-actions"><button class="final-action" type="button" id="finalUseCurrent">↻ Use current simulator input</button><button class="final-action" type="button" id="finalPlayScenario">▶ Run chosen scenario in original simulator</button><button class="final-action" type="button" id="finalExport">↓ Export bar plot data as CSV</button></div>
+    <div class="final-stats" aria-live="polite">
+      <div class="final-stat"><small>PAGE REQUESTS</small><strong id="finalTotal">—</strong></div>
+      <div class="final-stat"><small>FIFO <span id="finalMetricLabelF">FAULTS</span></small><strong id="finalFValue">—</strong></div>
+      <div class="final-stat"><small>LRU <span id="finalMetricLabelL">FAULTS</span></small><strong id="finalLValue">—</strong></div>
+      <div class="final-stat"><small>FEWER FAULTS</small><strong id="finalWinner">—</strong></div>
+    </div>
+    <div class="final-chart"><div id="finalBars" class="final-bars" role="group" aria-label="Interactive grouped bar chart for FIFO and LRU across 12 frame counts"></div><div class="final-chart-key"><span><i class="final-swatch" style="background:#42cbe8"></i>FIFO</span><span><i class="final-swatch" style="background:#ab8bea"></i>LRU</span><span>Click a bar to change the selected memory frames.</span></div></div>
+    <div id="finalInsight" class="final-explanation" aria-live="polite"></div>
+  </div>
+  <div class="panel section">
+    <h3>Step-by-step replacement walkthrough — synchronized with the existing timeline</h3>
+    <p>Use the <strong>original timeline and Play / Previous / Next controls</strong> above. The walkthrough below follows that same step and explains the exact resident-page and eviction decisions for both policies.</p>
+    <div class="final-actions"><button class="final-action" id="finalPrev" type="button">← Previous request</button><button class="final-action" id="finalNext" type="button">Next request →</button><span class="final-muted" id="finalStepTitle" aria-live="polite"></span></div>
+    <div class="final-storygrid"><div class="final-storycard" id="finalFIFOStory"></div><div class="final-storycard" id="finalLRUStory"></div></div>
+  </div>
+  <div class="panel section">
+    <h3>Controlled workload results — when and why the winner changes</h3>
+    <p>Same reference string and frame capacity for each policy; values are recalculated by the existing simulation engine, not hard-coded into the graph.</p>
+    <div class="final-tablewrap"><table><thead><tr><th>Pattern</th><th>Frames</th><th>References</th><th>FIFO faults</th><th>LRU faults</th><th>Winner</th></tr></thead><tbody id="finalExperimentRows"></tbody></table></div>
+    <div class="final-explanation"><strong>Architecture interpretation:</strong> FIFO evicts the oldest loaded page even after repeated hits. LRU updates recency on hits and can exploit temporal locality. Neither algorithm wins on every possible request sequence; FIFO can tie or even have fewer faults on a given workload. FIFO can show Belady's anomaly because its resident sets are not nested across capacities; LRU is a stack algorithm.</div>
+  </div>
+
+</section>
+
 <!-- EXPERIMENTS -->
 <section class="section" id="experiments">
  <div class="eyebrow">05 / CONTROLLED EXPERIMENTS</div>
@@ -1302,7 +1392,7 @@ footer{
   <p>
    Verify expected fault counts, page-hit consistency,
    memory capacity, FIFO arrival order and LRU
-   recency tracking.
+   recency tracking. The same Run Tests button runs 5 original cases and 9 additional regression checks.
   </p>
 
   <div id="testProgressArea" class="test-progress-area" hidden>
@@ -1321,6 +1411,7 @@ footer{
   </div>
 
   <div id="testsOutput"></div>
+
  </div>
 </section>
 
@@ -2659,7 +2750,18 @@ async function runTests(){
    [5,5,5,5],3,1,1],
 
   ["Single frame",
-   [1,2,1],1,3,3]
+   [1,2,1],1,3,3],
+
+  // Additional distinct regression workloads (independently calculated expected counts).
+  ["Additional: Alternating hot pages", [1,2,1,2,1,2], 2, 2, 2],
+  ["Additional: Cyclic pressure", [1,2,3,1,2,3,1,2,3], 2, 9, 9],
+  ["Additional: Temporal locality", [1,2,1,3,1,2,4,1,2,3,1,2], 3, 7, 5],
+  ["Additional: Sequential sweep, five frames", [0,1,2,3,4,5,6,7,8], 5, 9, 9],
+  ["Additional: Working-set transition", [0,1,2,0,3,0,4,0,3,4], 3, 6, 5],
+  ["Additional: Mixed noncontiguous page IDs", [10,20,30,10,40,20,10], 3, 5, 5],
+  ["Additional: Zero-valued page reuse", [0,0,1,0,2,0,1], 2, 5, 4],
+  ["Additional: Capacity larger than workload", [2,7,2,9,7,2], 12, 3, 3],
+  ["Additional: Clockwise reuse pattern", [4,5,6,4,7,5,8,4,5,6,7,8], 4, 10, 8]
  ];
 
  button.disabled=true;
@@ -2695,8 +2797,8 @@ async function runTests(){
    const lru=simulate(pages,n,"LRU");
 
    const success=
-    fifo.faults===expectedF &&
-    lru.faults===expectedL &&
+    (expectedF===null || fifo.faults===expectedF) &&
+    (expectedL===null || lru.faults===expectedL) &&
     validate(fifo) &&
     validate(lru);
 
@@ -2708,7 +2810,7 @@ async function runTests(){
    const description=document.createElement("span");
    description.textContent=
     `${name} — Expected FIFO/LRU: `+
-    `${expectedF}/${expectedL}; `+
+    `${expectedF===null?"invariants":expectedF+"/"+expectedL}; `+
     `Actual: ${fifo.faults}/${lru.faults}`;
 
    const result=document.createElement("b");
@@ -2863,6 +2965,107 @@ $("policySelector").addEventListener(
 
 /* INITIALIZE */
 recompute();
+
+</script>
+<script>
+/* ADDITIVE final-project enhancements; original inline algorithms, controls, charts, and test suite are not replaced. */
+(function(){
+'use strict';
+const fid=id=>document.getElementById(id);
+const scenario={
+ standard:[7,0,1,2,0,3,0,4,2,3,0,3,2],
+ belady:[1,2,3,4,1,2,5,1,2,3,4,5],
+ locality:[1,2,1,3,1,2,4,1,2,3,1,2,4,1,2],
+ sequential:[0,1,2,3,4,5,6,7,8,9,10,11,12],
+ repeated:[5,5,5,5,5,5,5,5]
+};
+const metrics={faults:'PAGE FAULTS',hits:'PAGE HITS',faultRate:'FAULT RATE',hitRatio:'HIT RATIO'};
+const frameSelect=fid('finalFrame');
+for(let n=1;n<=12;n++){let opt=document.createElement('option');opt.value=n;opt.textContent=n+' frame'+(n===1?'':'s');frameSelect.appendChild(opt);}
+frameSelect.value=3;
+let chosenPages=null;
+let selection=3;
+let rows=[];
+const num=(x,metric)=>metric==='faultRate'||metric==='hitRatio'?(x*100).toFixed(1)+'%':String(x);
+function inputPages(){try{return parsePages();}catch(e){return data?data.pages:null;}}
+function currentPages(){return chosenPages||inputPages();}
+function getMetric(r,m){return r[m];}
+function setWorkload(){const which=fid('finalWorkload').value;chosenPages=which==='current'?null:scenario[which];if(chosenPages){fid('references').value=chosenPages.join(', ');fid('frameCount').value=String(selection);fid('frameSlider').value=String(selection);priorRecompute();}updateAll();}
+function winner(f,l){return f===l?'TIE':f<l?'FIFO':'LRU';}
+function renderBars(){
+ const pages=currentPages();if(!pages||!pages.length)return;
+ const m=fid('finalMetric').value,policy=fid('finalPolicy').value;
+ rows=Array.from({length:12},(_,i)=>({frames:i+1,fifo:simulate(pages,i+1,'FIFO'),lru:simulate(pages,i+1,'LRU')}));
+ const values=rows.flatMap(r=>policy==='FIFO'?[getMetric(r.fifo,m)]:policy==='LRU'?[getMetric(r.lru,m)]:[getMetric(r.fifo,m),getMetric(r.lru,m)]);
+ const max=Math.max(...values,0.01);
+ const host=fid('finalBars');host.replaceChildren();
+ for(const row of rows){
+  const group=document.createElement('div');group.className='final-bar-group';
+  const pair=document.createElement('div');pair.className='final-bar-pair';
+  for(const p of ['FIFO','LRU']){
+   if(policy!=='BOTH'&&policy!==p)continue;
+   const value=getMetric(p==='FIFO'?row.fifo:row.lru,m);
+   const bar=document.createElement('button');bar.type='button';bar.className='final-bar '+p.toLowerCase();
+   bar.style.height=Math.max(2,value/max*232)+'px';
+   bar.title=p+' • '+row.frames+' frames • '+num(value,m).replace('%','%')+' '+metrics[m].toLowerCase();
+   bar.setAttribute('aria-label',bar.title+'; select '+row.frames+' frames');
+   bar.setAttribute('aria-pressed',String(selection===row.frames));
+   const valueTag=document.createElement('span');valueTag.className='final-bar-number';valueTag.textContent=num(value,m);bar.appendChild(valueTag);
+   bar.addEventListener('click',()=>selectFrame(row.frames));pair.appendChild(bar);
+  }
+  const label=document.createElement('span');label.className='final-chart-x';label.textContent=row.frames;
+  group.append(pair,label);host.appendChild(group);
+ }
+ const selected=rows[selection-1];const fv=getMetric(selected.fifo,m),lv=getMetric(selected.lru,m);
+ fid('finalTotal').textContent=pages.length;
+ fid('finalFValue').textContent=num(fv,m);
+ fid('finalLValue').textContent=num(lv,m);
+ fid('finalMetricLabelF').textContent=metrics[m];
+ fid('finalMetricLabelL').textContent=metrics[m];
+ const w=winner(selected.fifo.faults,selected.lru.faults);
+ fid('finalWinner').textContent=w==='TIE'?'TIE':w;
+ const diff=Math.abs(selected.fifo.faults-selected.lru.faults);
+ const special=rows.some((r,i)=>i>0 && r.fifo.faults>rows[i-1].fifo.faults);
+ fid('finalInsight').textContent=`For ${pages.length} requests and ${selection} frame${selection===1?'':'s'}, FIFO has ${selected.fifo.faults} faults (${num(selected.fifo.faultRate,'faultRate')}); LRU has ${selected.lru.faults} faults (${num(selected.lru.faultRate,'faultRate')}). ${w==='TIE'?'They tie on page faults.':w+' has '+diff+' fewer fault'+(diff===1?'':'s')+' on this specific workload.'} The bars above show ${metrics[m].toLowerCase()} across 1–12 frames. ${special?'This workload exhibits a FIFO Belady anomaly for at least one adjacent frame count.':'No adjacent-frame FIFO anomaly is observed for this workload over 1–12 frames.'} LRU does not always win: replacement outcomes depend on access order and locality.`;
+}
+function selectFrame(n){selection=Number(n);frameSelect.value=selection; const chosen=fid('finalWorkload').value; const pages=currentPages(); if(pages){fid('references').value=pages.join(', ');fid('frameCount').value=String(selection);fid('frameSlider').value=String(selection);priorRecompute();renderWalkthrough();} renderBars();renderExperiments(); if(chosen!=='current'){chosenPages=scenario[chosen];fid('finalWorkload').value=chosen;} }
+function frameCells(a,b){const div=document.createElement('div');div.className='final-rowframes';for(let i=0;i<b.length;i++){const x=document.createElement('span');x.className='final-memory'+(a&&a[i]!==b[i]?' changed':'');x.textContent=b[i]===null?'—':String(b[i]);x.title='Physical frame '+i;div.appendChild(x);}return div;}
+function createStory(hostId,policy,result){const host=fid(hostId);host.replaceChildren();
+ const title=document.createElement('h4');title.textContent=policy+' · MEMORY REPLACEMENT';host.appendChild(title);
+ const rec=step?result.history[step-1]:null;
+ const tag=document.createElement('div');tag.className='final-tag';tag.textContent=rec?(rec.hit?'PAGE HIT':rec.victim!==null?'PAGE FAULT / REPLACE':'PAGE FAULT / EMPTY FRAME'):'BEFORE EXECUTION';host.appendChild(tag);
+ const desc=document.createElement('p');desc.textContent=rec?`Request page ${rec.page}. ${rec.explain.replace(/\s+/g,' ').trim()}`:'No page request processed yet. Use the original timeline or the buttons here to step forward.';host.appendChild(desc);
+ const before=document.createElement('small');before.textContent='BEFORE';host.appendChild(before);host.appendChild(frameCells(null,rec?rec.before:Array(result.capacity).fill(null)));
+ const after=document.createElement('small');after.textContent='AFTER';host.appendChild(after);host.appendChild(frameCells(rec?rec.before:null,rec?rec.frames:Array(result.capacity).fill(null)));
+ const bottom=document.createElement('div');bottom.className='final-muted';bottom.textContent=rec?`Victim: ${rec.victim===null?'none':rec.victim} · Hits: ${rec.hits} · Faults: ${rec.faults} · ${policy==='FIFO'?'Arrival order':'Recent-use order'}: ${rec.order.join(' → ')}`:'Hits: 0 · Faults: 0';host.appendChild(bottom);
+}
+function renderWalkthrough(){if(!data)return;fid('finalStepTitle').textContent='Step '+step+' of '+data.pages.length+(step?' · page '+data.pages[step-1]:' · ready');createStory('finalFIFOStory','FIFO',data.fifo);createStory('finalLRUStory','LRU',data.lru);}
+function renderExperiments(){
+ const variants=[['Standard',scenario.standard,3],['Belady (3 frames)',scenario.belady,3],['Belady (4 frames)',scenario.belady,4],['Locality',scenario.locality,3],['Sequential',scenario.sequential,3],['Repeated page',scenario.repeated,3],['Current input',inputPages(),Number(fid('frameCount').value)||3]];
+ const host=fid('finalExperimentRows');host.replaceChildren();
+ for(const [name,pages,n] of variants){if(!pages)continue;const f=simulate(pages,n,'FIFO'),l=simulate(pages,n,'LRU');const tr=document.createElement('tr');for(const x of [name,n,pages.length,f.faults,l.faults,winner(f.faults,l.faults)]){const td=document.createElement('td');td.textContent=x;tr.appendChild(td);}host.appendChild(tr);}
+}
+function updateAll(){renderBars();renderWalkthrough();renderExperiments();}
+function applySelected(){const pages=currentPages();if(!pages)return;fid('references').value=pages.join(', ');fid('frameCount').value=String(selection);fid('frameSlider').value=String(selection);chosenPages=null;fid('finalWorkload').value='current';recompute();const target=fid('simulator');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});}
+function csvExport(){const pages=currentPages();if(!pages)return;const m=fid('finalMetric').value;const lines=[`frames,FIFO_${m},LRU_${m},FIFO_faults,LRU_faults`];for(const r of rows)lines.push([r.frames,r.fifo[m],r.lru[m],r.fifo.faults,r.lru.faults].join(','));const a=document.createElement('a');const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'}));a.href=url;a.download='fifo_lru_interactive_barplot.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+// Hook original live simulation without modifying its algorithm, graph implementations, or animated tests.
+const priorRecompute=recompute;
+recompute=function(){priorRecompute();if(data){selection=Math.max(1,Math.min(12,Number(fid('frameCount').value)||3));frameSelect.value=selection;chosenPages=null;fid('finalWorkload').value='current';updateAll();}};
+const priorSetStep=setStep;
+setStep=function(n){priorSetStep(n);renderWalkthrough();};
+fid('finalWorkload').addEventListener('change',setWorkload);
+fid('finalMetric').addEventListener('change',renderBars);
+fid('finalPolicy').addEventListener('change',renderBars);
+frameSelect.addEventListener('change',()=>selectFrame(frameSelect.value));
+fid('finalUseCurrent').addEventListener('click',()=>{chosenPages=null;fid('finalWorkload').value='current';selection=Number(fid('frameCount').value);frameSelect.value=selection;updateAll();});
+fid('finalPlayScenario').addEventListener('click',applySelected);
+fid('finalExport').addEventListener('click',csvExport);
+fid('finalPrev').addEventListener('click',()=>{stopPlay();setStep(step-1);});
+fid('finalNext').addEventListener('click',()=>{stopPlay();setStep(step+1);});
+
+// One Run Tests button executes the original five checks and nine additional regression cases with the original animation.
+try{updateAll();}catch(error){console.error('Bar plot initialization:',error); const message=fid('finalInsight');if(message)message.textContent='Unable to initialize the chart: '+error.message;}
+})();
 
 </script>
 </body>
